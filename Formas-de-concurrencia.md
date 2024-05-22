@@ -1,15 +1,39 @@
 Python soporta varios modelos de concurrencia, incluyendo:
 1. **Hilos (Threads)**: Python tiene un módulo llamado `threading` que permite crear
-y manejar hilos de ejecución. Los hilos comparten el mismo espacio de memoria,
+y manejar hilos de ejecución.Los hilos nos permiten aprovechar las capacidades multiprocesador de nuestras máquinas para ejecutar varias instrucciones a la vez, como subprocesos independientes.
+
+# Existen dos maneras principales de crear un hilo en Python:
+La primera consiste en extender la clase Thread sobreescribiendo su método run en donde se especifica el código que se ejecutará en el hilo.
+
+La segunda se basa en instanciar directamente a Thread indicándole el código a ejecutar.
+
+## Extender de la clase thread
+
+## Instanciar directamente thread
+
+Los hilos en Python se crean instanciando la clase Thread. Se inicia su ejecución con el método start. Para esperar por otro hilo se invoca a su método join. Se pueden sincronizar hilos mediante exclusión mutua, semáforos o barreras usando las clases Lock, Semaphore y Barrier, respectivamente.
+
+ Los hilos comparten el mismo espacio de memoria,
 lo que facilita el intercambio de datos entre tareas concurrentes.
 
+**Problema de CPython con el paralelismo**
+
+En la actualidad la mayoría de los lenguajes de programación soportan la programación concurrente y la programación en paralelo, pudiendo así ejecutar diferentes tareas en diferentes procesadores, sin embargo, con Python esto no es así.
+
+Con Python al utilizar Threads nunca seremos capaces de lograr un verdadero paralelismo, ya que el lenguaje está diseñado para que un thread y solo un thread pueda ejecutarse a la vez, esto pasa en la implementacion estandar de python CPython, esto se debe al GIl(Global Interpreter Lock).
+
+EL GIL permite que sólo un thread tome el control del intérprete, es decir, que solo un thread puede estar en ejecución a la vez. Python posee un concepto llamado conteo de referencias, el cual le permite conocer al intérprete cuando un objeto está siendo utilizando y cuando no. Es algo bastante simple.
+
+el trabajo de GIL es impedir que múltiples threads decrementen la referencia de algún objeto mientras otros están haciendo uso de ella. Como la naturaleza de un thread es trabajar de forma concurrente, en teoría, es posible que un thread le indique al intérprete que una variable se ha dejado de utilizar, cuando realmente otro thread aun sigue trabajando con ella. GIL no solo se resolvio el problema del conteo de referencias, también hizo que la implementación de Python sea mucho más sencilla, a la vez que incrementa la velocidad de ejecución cuando trabajamos con un único thread.
 
 2. **Procesos**: El módulo `multiprocessing` de Python permite crear y manejar
 procesos independientes que se ejecutan en paralelo. Los procesos tienen su
 propio espacio de memoria, lo que los hace más robustos ante problemas de
 concurrencia.
+el multiprocesamiento es la forma más efectiva de lograr paralelismo real en Python. Al crear procesos independientes, cada uno con su propio espacio de memoria, puedes aprovechar múltiples núcleos o CPU reales para ejecutar tareas simultáneamente.
 
 
 3. **Asincronía**: Python 3 introdujo el módulo `asyncio` que permite programación
 asíncrona basada en eventos. Esto se logra mediante el uso de corrutinas, que
 son funciones especiales que pueden ser suspendidas y reanudadas.
+la programacion asyncrona con async no proporciona paralelismo real pero permite concurrencia al alternar entre tareas.
