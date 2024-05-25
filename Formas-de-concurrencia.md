@@ -33,8 +33,13 @@ el trabajo de GIL es impedir que múltiples threads decrementen la referencia de
 El módulo `multiprocessing` de Python permite crear y manejar
 procesos independientes que se ejecutan en paralelo. Los procesos tienen su
 propio espacio de memoria, lo que los hace más robustos ante problemas de
-concurrencia.
-el multiprocesamiento es la forma más efectiva de lograr paralelismo real en Python. Al crear procesos independientes, cada uno con su propio espacio de memoria, puedes aprovechar múltiples núcleos o CPU reales para ejecutar tareas simultáneamente.
+concurrencia. Ademas permite eludir las limitaciones de GIL.
+
+Cada proceso en Python es un programa independiente que tiene su propio intérprete de Python y su propio espacio de memoria, lo que significa que las variables no se comparten entre procesos. Puedes crear un proceso utilizando la clase Process.
+
+Una vez que has creado un proceso, puedes iniciar su ejecución con el método start(). Este método inicia el proceso y Python llama al método run(). Para asegurarte de que un proceso ha terminado antes de continuar con la ejecución de tu programa, puedes usar el método join()
+
+Dado que cada proceso tiene su propio espacio de memoria, los procesos no pueden comunicarse entre sí a través de la compartición de variables. En su lugar, Python ofrece varias formas de comunicación entre procesos, incluyendo tuberías y colas.
 
 ## 3.Asincronía:
 Python 3 introdujo el módulo `asyncio` que permite programación
@@ -45,5 +50,9 @@ la programacion asyncrona con async no proporciona paralelismo real pero permite
 
 ## Bibliografia:
 https://www.codigopiton.com/como-usar-hilos-o-threads-en-python/
+
 https://superfastpython.com/extend-thread-class/
+
 https://www.pythontutorial.net/python-concurrency/python-thread-class/
+
+https://www.datacamp.com/tutorial/python-multiprocessing-tutorial
