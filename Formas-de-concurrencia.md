@@ -1,4 +1,6 @@
 # Python soporta varios modelos de concurrencia, incluyendo:
+![image](https://github.com/ALISrj/Investigacion1Bim/assets/116311718/2dd30f45-d979-42c9-abbf-d5b6ff9bd056)
+
 ## 1.Hilos (Threads): 
 Python tiene un módulo llamado `threading` que permite crear
 y manejar hilos de ejecución.Los hilos nos permiten aprovechar las capacidades multiprocesador de nuestras máquinas para ejecutar varias instrucciones a la vez, como subprocesos independientes.
