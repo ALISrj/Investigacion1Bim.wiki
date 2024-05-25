@@ -41,3 +41,9 @@ Python 3 introdujo el módulo `asyncio` que permite programación
 asíncrona basada en eventos. Esto se logra mediante el uso de corrutinas, que
 son funciones especiales que pueden ser suspendidas y reanudadas.
 la programacion asyncrona con async no proporciona paralelismo real pero permite concurrencia al alternar entre tareas.
+
+
+## Bibliografia:
+https://www.codigopiton.com/como-usar-hilos-o-threads-en-python/
+https://superfastpython.com/extend-thread-class/
+https://www.pythontutorial.net/python-concurrency/python-thread-class/
