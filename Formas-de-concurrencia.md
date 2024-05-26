@@ -58,3 +58,7 @@ https://superfastpython.com/extend-thread-class/
 https://www.pythontutorial.net/python-concurrency/python-thread-class/
 
 https://www.datacamp.com/tutorial/python-multiprocessing-tutorial
+
+https://stackoverflow.com/questions/29269370/how-to-properly-create-and-run-concurrent-tasks-using-pythons-asyncio-module
+
+https://docs.python.org/3/library/asyncio.html
