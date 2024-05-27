@@ -44,10 +44,18 @@ Una vez que has creado un proceso, puedes iniciar su ejecución con el método s
 Dado que cada proceso tiene su propio espacio de memoria, los procesos no pueden comunicarse entre sí a través de la compartición de variables. En su lugar, Python ofrece varias formas de comunicación entre procesos, incluyendo tuberías y colas.
 
 ## 3.Asincronía:
+
 Python 3 introdujo el módulo `asyncio` que permite programación
-asíncrona basada en eventos. Esto se logra mediante el uso de corrutinas, que
-son funciones especiales que pueden ser suspendidas y reanudadas.
-la programacion asyncrona con async no proporciona paralelismo real pero permite concurrencia al alternar entre tareas.
+asíncrona basada en eventos. Esto se logra mediante el uso de corrutinas.
+
+Corutinas: Las corutinas son la base de async en Python. Son funciones especializadas que pueden pausar su ejecución y luego retomarla desde donde lo dejaron. Esto permite que otras partes de tu programa se ejecuten mientras la corutina está en pausa.
+
+async/await: Estas son dos palabras clave en Python que se utilizan para definir corutinas. La palabra clave async define una función como una corutina. La palabra clave await se utiliza para suspender la ejecución de la corutina hasta que la operación de E/S se complete.
+
+Event Loop: El bucle de eventos es el núcleo de cualquier programa asyncio. Gestiona y distribuye la ejecución de diferentes tareas. El bucle de eventos puede cambiar entre tareas a medida que se completan.
+
+Es importante mencionar que no todas las operaciones de E/S pueden ser awaited. Solo las operaciones que han sido diseñadas para trabajar con asyncio pueden ser awaited.
+
 
 
 ## Bibliografia:
