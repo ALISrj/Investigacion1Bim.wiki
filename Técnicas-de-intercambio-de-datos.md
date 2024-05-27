@@ -35,7 +35,7 @@ producer_thread.start()
 consumer_thread.start()
 
 q.join()  # Esperar a que se procesen todos los elementos
-```python
+```
 En este ejemplo, un hilo produce números y los envía a la cola, mientras que otro hilo los consume de la cola y los imprime. La cola se encarga de la sincronización y el acceso seguro a los datos compartidos
 ***
 
