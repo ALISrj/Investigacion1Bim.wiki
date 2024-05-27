@@ -10,7 +10,8 @@
 Ejemplo con `threading`:
 
 ```python 
-from threading import Thread, Queue
+from threading import Thread
+from queue import Queue
 
 # Crear una cola
 q = Queue()
