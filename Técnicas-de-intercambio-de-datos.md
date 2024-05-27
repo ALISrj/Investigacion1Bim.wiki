@@ -9,7 +9,7 @@
 `Queue` que permiten el intercambio seguro de datos entre hilos o procesos.
 Ejemplo con `threading`:
 
-``` 
+```python 
 from threading import Thread, Queue
 
 # Crear una cola
@@ -35,7 +35,7 @@ producer_thread.start()
 consumer_thread.start()
 
 q.join()  # Esperar a que se procesen todos los elementos
-```
+```python
 En este ejemplo, un hilo produce números y los envía a la cola, mientras que otro hilo los consume de la cola y los imprime. La cola se encarga de la sincronización y el acceso seguro a los datos compartidos
 ***
 
@@ -43,7 +43,7 @@ En este ejemplo, un hilo produce números y los envía a la cola, mientras que o
 2. **Pipes**: Los pipes permiten la comunicación bidireccional entre procesos. En Python, el módulo `multiprocessing` proporciona la función `Pipe()` para crear un par de objetos de conexión que representan los extremos de un pipe.
 
 EJEMPLO:
-``` 
+```python 
 from multiprocessing import Process, Pipe
 
 def send_data(conn):
@@ -79,7 +79,7 @@ Los eventos permiten la sincronización entre tareas concurrentes. Python tiene 
 
 Ejemplo con `threading`:
 
-```
+```python
 from threading import Thread, Event
 
 def wait_for_event(e):
@@ -110,7 +110,7 @@ En este ejemplo, un hilo espera a que se establezca un evento, mientras que otro
 4. **Semáforos**: Los semáforos se utilizan para controlar el acceso a recursos compartidos. Python tiene la clase `Semaphore` en los módulos `threading` y `multiprocessing` que representa un contador de permisos.
 Ejemplo con `threading`:
 
-``` 
+```python 
 from threading import Thread, Semaphore
 
 # Crear un semáforo con un límite de 3 permisos
