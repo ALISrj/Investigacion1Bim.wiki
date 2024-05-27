@@ -14,3 +14,11 @@ evite bloqueos prolongados y asegure una asignación justa de recursos. [Ejemplo
 5. **Priority inversion**: Python no aborda específicamente este problema, pero se
 puede mitigar mediante el uso adecuado de bloqueos y semáforos, y asegurando
 que las tareas de alta prioridad puedan acceder a los recursos que necesitan. [Ejemplo](https://github.com/ALISrj/Investigacion1Bim/blob/main/priority_inversion.py)
+
+Referencias
+Claude, la Inteligencia Artificial creada por Anthropic. Ejemplos de prioridad de inversión en hilos de Python y soluciones [Conversación través de chat].
+
+Claude, la Inteligencia Artificial creada por Anthropic. Conversación con Claude sobre problemas de concurrencia en Python [Conversación través de chat].
+
+Claude, la Inteligencia Artificial creada por Anthropic. Ejemplo de resource starvation en Python con hilos [Conversación través de chat].
+
