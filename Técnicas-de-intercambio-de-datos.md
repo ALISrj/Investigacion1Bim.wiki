@@ -112,7 +112,7 @@ Ejemplo con `threading`:
 
 ```python 
 from threading import Thread, Semaphore
-
+import threading
 # Crear un semáforo con un límite de 3 permisos
 semaphore = Semaphore(3)
 
